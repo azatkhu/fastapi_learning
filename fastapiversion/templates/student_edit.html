@@ -1,0 +1,10 @@
+<h1> Edit student {{student.name}} </h1>
+
+<form method = "post" action = "/students/{{ student.id }}/edit">
+    <label> Informatics: <input type = "number" name = "inf_score" value = "{{ student.inf_score}}"> </lable>
+    <label> Math Analysis: <input type = "number" name = "math_score" value = "{{ student.math_score}}"> </lable>
+    <label> History: <input type = "number" name = "history_score" value = "{{ student.history_score}}"> </lable>
+    <button type = "submit"> Save </button>
+</form>
+
+<a href="http://localhost:8000/students"> Back </a>

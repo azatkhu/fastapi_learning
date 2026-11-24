@@ -1,8 +1,11 @@
+import hashlib
+import secrets
+
 from sqlalchemy import select, func
 
 from app.database import Base, engine, SessionLocal
 from app.models.students import Students
-
+from app.models.users import Users
 
 DEFAULT_USERS = [
     ("JOHN", 80, 90, 95),
@@ -16,6 +19,13 @@ DEFAULT_USERS = [
     ("JAMAL", 86, 24, 16),
 ]
 
+#в USERS порядок: (логин, пароль, роль)
+USERS =[
+    ("admin", hashlib.sha256("12345".encode()).hexdigest(), "admin"),
+    ("moderator", hashlib.sha256("qwerty".encode()).hexdigest(), "moderator"),
+    ("user", hashlib.sha256("asdfg".encode()).hexdigest(), "user"),
+]
+
 def init_db():
     Base.metadata.create_all(engine)
     
@@ -25,5 +35,9 @@ def init_db():
             for name, inf, math, history in DEFAULT_USERS:
                 db.add(Students(name = name, inf_score = inf, math_score = math, history_score = history))
         
+        if db.scalar(select(func.count()).select_from(Users)) == 0:
+            for username, password, role in USERS:
+                db.add(Users(username=username, password=password, role=role))
+            
         db.commit()
         

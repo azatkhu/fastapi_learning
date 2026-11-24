@@ -1,4 +1,8 @@
-def calculate(a: int|float = None, b: int|float = None, operation: str = "+") -> str | int | float:
+def calculate(
+    a: int|float = None, 
+    b: int|float = None, 
+    operation: str = "+"
+) -> str | int | float:
     
     result = ""
     

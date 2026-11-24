@@ -1,7 +1,12 @@
 from app.data.db import students
 
 
-def check_score(score, count5, count4, count3):
+def check_score(
+    score, 
+    count5, 
+    count4, 
+    count3
+):
 
     if score >= 86:
         count5 += 1

@@ -1,0 +1,24 @@
+<h1>Statistics</h1>
+
+<table border = 1>
+    <tr> 
+        <th scope = "row"> Subject </th>
+        <th scope = "row"> Mean </th>
+        <th scope = "row"> Max </th>
+        <th scope = "row"> Min </th>
+    </tr>
+
+    {% for row in stats %}
+
+    <tr>
+        <td> {{ row.subject }} </td>
+        <td> {{ row.avg }} </td>
+        <td> {{ row.max }} </td>
+        <td> {{ row.min }} </td>
+    </tr>
+
+    {%endfor%}
+
+</table>
+
+<a href = 'http://localhost:8000/students'>К СПИСКУ СТУДЕНТОВ</a>
