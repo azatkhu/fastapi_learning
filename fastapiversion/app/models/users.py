@@ -8,6 +8,6 @@ class Users(Base):
     __tablename__ = "users"
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    username: Mapped[String] = mapped_column(String, unique=True)
-    password: Mapped[String] = mapped_column(String)
-    role: Mapped[String] = mapped_column(String, default="user")
+    username: Mapped[str] = mapped_column(String, unique=True)
+    password: Mapped[str] = mapped_column(String)
+    role: Mapped[str] = mapped_column(String, default="user")

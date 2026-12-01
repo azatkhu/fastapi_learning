@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1> Edit student {{student.name}} </h1>
 
 <form method = "post" action = "/students/{{ student.id }}/edit">
@@ -8,3 +12,5 @@
 </form>
 
 <a href="http://localhost:8000/students"> Back </a>
+
+{% endblock %}

@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1> Student info </h1>
 <ul>
     <li> name: {{student.name}} </li>
@@ -9,3 +13,4 @@
 <h1> </h1>
 <a href = "http://localhost:8000/stats"> Back to table with stats </a>
 
+{% endblock %}

@@ -1,13 +1,13 @@
-<html>
-    <head></head>
+{% extends "base.html" %}
 
-    <body>
-        <h1>
-            Поприветствовать кого-то
-        </h1>
-        <form action = "http://localhost:8000/hello" method = "GET">
-            <input type = "text" name = "name"></input>
-            <input type = "submit" value = "Отправить"></input>
-        </form>
-    </body>
-</html>
+{% block content %}
+
+    <h1>
+        Поприветствовать кого-то
+    </h1>
+    <form action = "http://localhost:8000/hello" method = "GET">
+        <input type = "text" name = "name"></input>
+        <input type = "submit" value = "Отправить"></input>
+    </form>
+
+{% endblock %}

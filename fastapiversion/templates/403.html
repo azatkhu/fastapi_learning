@@ -1,22 +1,14 @@
-<!DOCTYPE html>
-<html lang = "ru">
+{% extends "base.html" %}
 
-    <head>
-        <title> Student Stats </title>
-        <meta charset="UTF-8">
-    </head>
+{% block content %}
+    <h1> 403 - Недостаточно прав </h1>
+    
+    <p> 
+        Вам недоступен данный раздел
+        {% if needed_role %}
+            Требуется: {{ needed_role }} или выше, обратитесь к администратору
+        {% endif %}
+    </p>
 
-    <body>
-        <h1> 403 - Недостаточно прав </h1>
-        
-        <p> 
-            Вам недоступен данный раздел
-            {% if needed_role %}
-                Требуется: {{ needed_role }} или выше, обратитесь к администратору
-            {% endif %}
-        </p>
-
-        <p> <a href = "/students"> Назад к списку студентов </a> </p1>
-    </body>
-
-</html>
+    <p> <a href = "/students"> Назад к списку студентов </a> </p1>
+{% endblock %}

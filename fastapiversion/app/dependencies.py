@@ -26,4 +26,6 @@ def require_role(min_role):
                 }
             )
             
+        return user
+        
     return checker

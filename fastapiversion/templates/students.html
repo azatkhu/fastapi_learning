@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1> All students </h1>
 
 <table border = 1> 
@@ -26,3 +30,5 @@
 <form method = "post" action = "/api/logout">
     <button type = "submit"> Log out </button>
 </form>
+
+{% endblock %}

@@ -53,7 +53,7 @@ def get_message_hello(
     return templates.TemplateResponse(
         request = request,
         name = "hello.html",
-        context = {"name": name, "default_names": ["Piter", "John"]}
+        context = {"name": name, "default_names": ["Piter", "John"], "user": user}
     )
 
 @router.get("/say-hello", response_class = HTMLResponse)
@@ -71,7 +71,7 @@ def say_hello(
     return templates.TemplateResponse(
         request = request,
         name = "say-hello.html",
-        context = {},
+        context = {"user": user},
     )
     
 @router.get("/calculation", response_class=HTMLResponse)
@@ -98,6 +98,7 @@ def get_sum(
             "b": b,
             "operation": operation,
             "result": result,
+            "user": user
         },
     )
 
@@ -119,7 +120,7 @@ def student(
     return templates.TemplateResponse(
         request = request,
         name = "student.html",
-        context = {"student": student},
+        context = {"student": student, "user": user},
     )
     
 @router.get("/students", response_class=HTMLResponse)
@@ -144,7 +145,7 @@ def students(
     return templates.TemplateResponse(
         request=request, 
         name = "students.html",
-        context = {"students": students},
+        context = {"students": students, "user": user},
     )
 
 #старый стат без базы данных     
@@ -161,7 +162,7 @@ def stat_page(
     return templates.TemplateResponse(
         request = request,
         name = "stat.html",
-        context = {"students": students, "scores543list": scores543list},
+        context = {"students": students, "scores543list": scores543list, "user": user},
     )
 
 @router.get("/stats", response_class=HTMLResponse)
@@ -176,7 +177,7 @@ def stat_page(
     return templates.TemplateResponse(
         request=request,
         name="stats.html",
-        context={"stats": stats}
+        context={"stats": stats, "user": user}
     )
     
 @router.get("/students/{student_id}/edit", response_class=HTMLResponse)
@@ -192,7 +193,7 @@ def student_edit_page(
     return templates.TemplateResponse(
         request=request,
         name="student_edit.html",
-        context={"student": student},
+        context={"student": student, "user": user},
     )
     
 @router.post("/students/{student_id}/edit", response_class=RedirectResponse)

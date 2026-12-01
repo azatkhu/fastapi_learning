@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1> ВЫЧИСЛЕНИЯ </h1>
 
 <form action = "http://localhost:8000/calculation" method = "get">
@@ -21,3 +25,5 @@
 {% if result %}
     <p>{{result}}</p>
 {% endif %}
+
+{% endblock %}
